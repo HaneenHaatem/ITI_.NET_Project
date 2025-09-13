@@ -1,0 +1,59 @@
+﻿@model IEnumerable<FinalProject.Models.User>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="text-success mb-0">Users List</h2>
+                        <a asp-controller="User" asp-action="Register" class="btn btn-success">
+                            + Add User
+                        </a>
+                    </div>
+
+                    <table class="table table-hover table-striped text-center align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>@Html.DisplayNameFor(e => e.UserId)</th>
+                                <th>@Html.DisplayNameFor(e => e.FName)</th>
+                                <th>@Html.DisplayNameFor(e => e.LName)</th>
+                                <th>@Html.DisplayNameFor(e => e.Email)</th>
+                                <th colspan="3">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.UserId</td>
+                                    <td>@item.FName</td>
+                                    <td>@item.LName</td>
+                                    <td>@item.Email</td>
+                                    <td>
+                                        <a asp-controller="User" asp-action="Details" asp-route-id="@item.UserId" class="btn btn-primary btn-sm">
+                                            View
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <a asp-controller="User" asp-action="Edit" asp-route-id="@item.UserId" class="btn btn-warning btn-sm">
+                                            Edit
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <form asp-controller="User" asp-action="Delete" asp-route-id="@item.UserId" method="post"
+                                              onsubmit="return confirm('Are you sure you want to delete this user?')">
+                                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

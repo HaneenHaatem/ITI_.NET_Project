@@ -1,0 +1,45 @@
+﻿@model FinalProject.Models.Product
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4 text-center">
+
+                    <div class="text-center mb-4">
+                        <h2 class="text-success">Product Details</h2>
+                        <p class="text-muted">Here are the details of the selected product.</p>
+                    </div>
+
+                    <img src="@Model.ImagePath" alt="Product Image" class="img-thumbnail mb-3" style="height: 200px; object-fit: contain;" />
+
+                    <ul class="list-group list-group-flush text-start">
+                        <li class="list-group-item">
+                            <strong>@Html.DisplayNameFor(e => e.ProductId):</strong> @Model.ProductId
+                        </li>
+                        <li class="list-group-item">
+                            <strong>@Html.DisplayNameFor(e => e.Title):</strong> @Model.Title
+                        </li>
+                        <li class="list-group-item">
+                            <strong>@Html.DisplayNameFor(e => e.Price):</strong> @Model.Price.ToString("C")
+                        </li>
+                        <li class="list-group-item">
+                            <strong>@Html.DisplayNameFor(e => e.Description):</strong> @Model.Description
+                        </li>
+                        <li class="list-group-item">
+                            <strong>@Html.DisplayNameFor(e => e.Quantity):</strong> @Model.Quantity
+                        </li>
+                        <li class="list-group-item">
+                            <strong>@Html.DisplayNameFor(e => e.Category):</strong> @Model.Category?.Name
+                        </li>
+                    </ul>
+
+                    <div class="d-flex justify-content-center mt-4">
+                        <a asp-controller="Product" asp-action="Index" class="btn btn-outline-secondary btn-lg">Back to List</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

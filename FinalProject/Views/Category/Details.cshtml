@@ -1,0 +1,36 @@
+﻿@model FinalProject.Models.Category
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4">
+
+                    <div class="text-center mb-4">
+                        <h2 class="text-success">Category Details</h2>
+                        <p class="text-muted">Here are the details of the selected category.</p>
+                    </div>
+
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item">
+                            <strong>@Html.DisplayNameFor(e => e.CategoryId):</strong> @Model.CategoryId
+                        </li>
+                        <li class="list-group-item">
+                            <strong>@Html.DisplayNameFor(e => e.Name):</strong> @Model.Name
+                        </li>
+                        <li class="list-group-item">
+                            <strong>@Html.DisplayNameFor(e => e.Description):</strong> @Model.Description
+                        </li>
+                    </ul>
+
+                    <div class="d-flex justify-content-center mt-3">
+                        <a asp-controller="Category" asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                            Back to List
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
